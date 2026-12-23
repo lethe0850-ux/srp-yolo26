@@ -1,0 +1,3 @@
+ultralytics==8.4.176
+pycocotools>=2.0
+pytest
