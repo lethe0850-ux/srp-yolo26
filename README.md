@@ -28,6 +28,24 @@ SRP has two components:
 pip install -r requirements.txt        # ultralytics==8.4.176, pycocotools
 ```
 
+## Data
+
+The datasets are not redistributed here; download them from their original providers and follow their terms of use.
+
+| Dataset | Official source | Preparation |
+|---|---|---|
+| VisDrone2019-DET | https://github.com/VisDrone/VisDrone-Dataset (Task 1, object detection in images) | none: `--data VisDrone.yaml` makes Ultralytics download and convert it |
+| UAVDT | https://sites.google.com/view/grli-uavdt (`UAV-benchmark-M` and `UAV-benchmark-MOTD_v1.0`) | `prepare_uavdt.py`, see below |
+
+```bash
+# UAVDT: extract both archives into one folder, then convert (one frame in ten, ignore regions in grey)
+python prepare_uavdt.py --src /path/to/UAVDT --out datasets/uavdt
+python train.py --model yolo26n.pt --data datasets/uavdt/uavdt.yaml --imgsz 960 --hidden auto --seed 42
+```
+
+In `uavdt.yaml` the `val` split is the UAVDT **test** set (1,667 images), so evaluate `last.pt`, as in the paper, and do
+not select a checkpoint on it.
+
 ## Usage
 
 Train (VisDrone2019-DET is downloaded and converted automatically by Ultralytics):
